@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:quiz/widgets/product_model.dart';
+
+import '../cart_page.dart';
+import 'cart_provider.dart';
 
 class BottomSheetBody extends StatelessWidget {
-  const BottomSheetBody({super.key, required this.name});
+  const BottomSheetBody({super.key, required this.product});
 
-  final String name;
+  final ProductDm product;
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +18,7 @@ class BottomSheetBody extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            name,
+            product.name,
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -36,7 +41,18 @@ class BottomSheetBody extends StatelessWidget {
             child: ElevatedButton(
               style:
                   ElevatedButton.styleFrom(backgroundColor: Colors.blueAccent),
-              onPressed: () {},
+              onPressed: () {
+                context.read<CartProvider>().add(
+                  product,
+                );
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const CartPage(),
+                  ),
+                );
+              },
               child: const Text(
                 'View Cart',
                 style: TextStyle(color: Colors.white),

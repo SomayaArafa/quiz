@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:quiz/widgets/product_model.dart';
 
 import 'bottom_sheet.dart';
 
 class ShoppingItem extends StatelessWidget {
-  final String image;
-  final String name;
-  final String price;
+ final ProductDm product;
 
   const ShoppingItem({
-    super.key,
-    required this.image,
-    required this.name,
-    required this.price,
+    super.key, required this.product,
+
   });
 
   @override
@@ -44,7 +41,7 @@ class ShoppingItem extends StatelessWidget {
                     child: AspectRatio(
                       aspectRatio: 1.6,
                       child: Image.asset(
-                        image,
+                        product.image,
                         fit: BoxFit.contain,
                       ),
                     ),
@@ -55,7 +52,7 @@ class ShoppingItem extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            name,
+            product.name,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
@@ -87,7 +84,7 @@ class ShoppingItem extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                price,
+                '${product.price} EGP',
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
@@ -99,7 +96,7 @@ class ShoppingItem extends StatelessWidget {
                   shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
                   ),
-                  builder: (_) =>  BottomSheetBody(name:name,),
+                  builder: (context) =>  BottomSheetBody( product: product,),
                 );
               }, child: Image.asset('assets/Button.png'))
             ],
